@@ -22,8 +22,8 @@ export function Result({ match }: { match: Match }) {
 		}
 		const names = joinNames(mostVoted.map((player) => players[player]));
 		return mostVoted.length > 1
-			? `Empatou duas vezes entre ${names}.`
-			: `Vocês votaram em ${names}.`;
+			? `Novo empate entre ${names}.`
+			: `${names} recebeu mais votos.`;
 	}
 
 	return (

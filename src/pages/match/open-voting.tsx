@@ -37,7 +37,7 @@ export function OpenVoting({ match }: { match: Match }) {
 			<Layout
 				header={header}
 				eyebrow={isDesktop ? "Todos na roda" : "Celular no meio da roda"}
-				title="Todos prontos para apontar?"
+				title="Vamos apontar?"
 				panel={<MascotPanel pose="suspicious" />}
 				footer={
 					<Button onClick={() => setStep("countdown")}>Contar 3, 2, 1</Button>
@@ -52,27 +52,25 @@ export function OpenVoting({ match }: { match: Match }) {
 		<Layout
 			header={header}
 			eyebrow="Apontem!"
-			title="Quem recebeu mais votos?"
+			title="Quem teve mais&nbsp;votos?"
 			panel={<MascotPanel pose="thinking" />}
 			footer={
 				<Button
 					disabled={!marked.length}
 					onClick={() => finishVoting(marked.map(Number))}
 				>
-					{marked.length === 0 && "Marque quem recebeu mais"}
-					{marked.length === 1 && "Revelar"}
+					{marked.length === 0 && "Marque quem teve mais votos"}
+					{marked.length === 1 && "Ver resultado"}
 					{marked.length > 1 && "Confirmar empate"}
 				</Button>
 			}
 		>
 			<p className="text-muted-foreground">
-				{match.tied
-					? "Só entre os empatados. Se empatar de novo, marque todos."
-					: "Empatou? Marque todos os empatados."}
+				Empate? Marque só quem ficou em primeiro.
 			</p>
 			<CandidateGrid
 				type="multiple"
-				aria-label="Quem recebeu mais votos"
+				aria-label="Quem teve mais votos"
 				players={match.players}
 				candidates={getCandidates(match)}
 				value={marked}

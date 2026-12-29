@@ -8,11 +8,11 @@ export const HOW_TO_PLAY = [
 		text: "Respondam à pergunta ou digam algo ligado à palavra, sem entregar demais.",
 	},
 	{
-		title: "Votem em quem desconfiam",
-		text: "Mais uma rodada ou votação: vocês decidem.",
+		title: "Mais uma rodada ou votação?",
+		text: "Se decidirem votar, escolham quem acham que é o camaleão.",
 	},
 	{
 		title: "Pegaram?",
-		text: "Se o mais votado for o camaleão, o grupo vence. Se não, ele escapa.",
+		text: "Se o camaleão receber mais votos, o grupo vence. Se outra pessoa ganhar a votação, ele escapa. Empate dá uma rodada extra. Novo empate dá a vitória ao camaleão.",
 	},
 ];

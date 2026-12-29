@@ -24,7 +24,7 @@ export function RoundEnd({ match }: { match: Match }) {
 				/>
 			}
 			eyebrow={hasHost ? `${hostName} decide` : "Todos já falaram"}
-			title={hasHost ? "E agora?" : "Já desconfiam de alguém?"}
+			title={hasHost ? "E agora?" : "Já têm um palpite?"}
 			panel={<MascotPanel pose="thinking" />}
 			footer={
 				<>

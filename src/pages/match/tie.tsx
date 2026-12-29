@@ -29,8 +29,8 @@ export function Tie({ match }: { match: Match }) {
 			}
 		>
 			<p className="text-muted-foreground">
-				Joguem mais uma rodada. Depois, votem só entre eles. Se empatar de novo,
-				o camaleão vence.
+				Depois de mais uma rodada, todos votam só em quem empatou. Se empatar de
+				novo, o camaleão vence.
 			</p>
 
 			{!isDesktop && <Mascot pose="thinking" />}

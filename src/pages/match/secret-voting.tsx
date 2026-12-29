@@ -48,7 +48,7 @@ export function SecretVoting({ match }: { match: Match }) {
 			<Layout
 				{...frame}
 				eyebrow="Todos votaram"
-				title={isDesktop ? "Chame todo mundo" : "Coloque o celular no meio"}
+				title={isDesktop ? "Chame todo mundo" : "Mostre a tela ao grupo"}
 				footer={<Button onClick={finishSecretVoting}>Ver o resultado</Button>}
 			>
 				<Mascot pose="thinking" />
