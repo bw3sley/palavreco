@@ -41,8 +41,8 @@ describe("words", () => {
 	it("gives a different word to a single player, who can be anyone", () => {
 		const chameleons = new Set<number>();
 		const words = new Set<string>();
-		for (let i = 0; i < 500; i++) {
-			const match = newMatch();
+		for (const draw of [0, 0.25, 0.5, 0.75]) {
+			const match = newMatch(true, () => draw);
 			const different = match.players.filter(
 				(_, player) => getWord(match, player) !== match.groupWord,
 			);
