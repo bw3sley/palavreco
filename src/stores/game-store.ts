@@ -28,10 +28,7 @@ interface GameState {
 	addPlayer(name: string): void;
 	removePlayer(name: string): void;
 	updateConfig(changes: Partial<GameConfig>): void;
-	/** Words come from the host. */
-	startMatch(words: [string, string], questions?: string[]): void;
-	/** Words come from the app. */
-	startRandomMatch(): void;
+	startMatch(words?: [string, string]): void;
 	endMatch(): void;
 	goToNextPlayer(): void;
 	playAnotherRound(): void;
@@ -81,8 +78,21 @@ export const useGameStore = create<GameState>()(
 						Object.assign(state.config, changes);
 					}),
 
-				startMatch: (words, questions = []) =>
+				startMatch: (words) =>
 					set((state) => {
+						let questions: string[] = [];
+						if (!words) {
+							const { index, used } = drawUnused(
+								WORD_PAIRS.length,
+								state.usedPairs,
+							);
+							const [a, b, ...pairQuestions] = WORD_PAIRS[index];
+							state.usedPairs = used;
+							words = [a, b];
+							if (state.config.questions) {
+								questions = shuffle(pairQuestions);
+							}
+						}
 						const others = SKIN_IDS.filter((id) => id !== state.skin);
 						state.skin = shuffle(others)[0];
 						state.config.hostName = state.config.hostName.trim();
@@ -93,17 +103,6 @@ export const useGameStore = create<GameState>()(
 							questions,
 						});
 					}),
-
-				startRandomMatch: () => {
-					const { usedPairs, config, startMatch } = get();
-					const { index, used } = drawUnused(WORD_PAIRS.length, usedPairs);
-					const [wordA, wordB, ...questions] = WORD_PAIRS[index];
-					set({ usedPairs: used });
-					startMatch(
-						[wordA, wordB],
-						config.questions ? shuffle(questions) : [],
-					);
-				},
 
 				endMatch: () => set({ match: null }),
 

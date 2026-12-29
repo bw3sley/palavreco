@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getQuestion } from "@/lib/game";
 import { getQuestionTips } from "@/lib/question-tips";
 import { useGameStore } from "@/stores/game-store";
+import { useUiStore } from "@/stores/ui-store";
 
 const initialState = useGameStore.getInitialState();
 
@@ -9,25 +10,61 @@ function game() {
 	return useGameStore.getState();
 }
 
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
+
 beforeEach(() => {
+	vi.stubGlobal("localStorage", { setItem: vi.fn() });
+	useUiStore.setState(useUiStore.getInitialState(), true);
 	useGameStore.setState(initialState, true);
 	["Ana", "Bruno", "Lúcia"].forEach((name) => game().addPlayer(name));
 });
 
 describe("game store", () => {
+	it.each([3, 12])(
+		"restarts with the original %i players after abandoning setup",
+		(count) => {
+			for (let i = 3; i < count; i++) {
+				game().addPlayer(String(i));
+			}
+			const ui = useUiStore.getState;
+			ui().startNewMatch();
+			const original = game().match!;
+			const key = ui().matchKey;
+			ui().goTo("home");
+			ui().goTo("players");
+			game().players.forEach((name) => game().removePlayer(name));
+			game().updateConfig({ hasHost: true });
+			ui().goTo("home");
+			ui().goTo("match");
+			ui().startNewMatch();
+			expect(ui().matchKey).toBe(key + 1);
+			expect(game().match?.players).toEqual(original.players);
+			expect(game().match?.config).toEqual(original.config);
+		},
+	);
+
+	it("saves the drawn pair and match together", () => {
+		const setItem = vi.fn();
+		vi.stubGlobal("localStorage", { setItem });
+		game().startMatch();
+		expect(setItem).toHaveBeenCalledTimes(1);
+	});
+
 	it("draws a new pair and changes the skin on every match", () => {
-		game().startRandomMatch();
+		game().startMatch();
 		const { skin } = game();
-		game().startRandomMatch();
+		game().startMatch();
 		expect(new Set(game().usedPairs).size).toBe(2);
 		expect(game().skin).not.toBe(skin);
 	});
 
 	it("only adds questions when they are on", () => {
-		game().startRandomMatch();
+		game().startMatch();
 		expect(game().match?.questions).toEqual([]);
 		game().updateConfig({ questions: true });
-		game().startRandomMatch();
+		game().startMatch();
 		const match = game().match!;
 		const tips = getQuestionTips(match.groupWord, match.chameleonWord);
 		expect(match.questions.toSorted()).toEqual(tips.toSorted());
@@ -58,6 +95,5 @@ describe("game store", () => {
 		game().startMatch(["praia", "piscina"]);
 		game().goToNextPlayer();
 		expect(game().match?.turn).toBe(1);
-		vi.unstubAllGlobals();
 	});
 });
