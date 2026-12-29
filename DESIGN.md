@@ -18,8 +18,8 @@ Main job of the most used screen: see your own word in secret and pass the phone
 
 **Match**
 1. The phone goes around and each person sees their word.
-2. The app draws who starts. One at a time, everybody answers the same question out loud or, without questions, says something related to the word. On their turn, a person can hold a button to see the word again.
-3. The host (or the group) chooses between another round and voting. There is no round limit; each one starts with the next person.
+2. By default, the app draws who starts the first round and rotates the starting player each round. With the draw off, the first person to see the word starts every round, including a tiebreaker. One at a time, everybody answers the same question out loud or, without questions, says something related to the word. On their turn, a person can hold a button to see the word again.
+3. The host (or the group) chooses between another round and voting. There is no round limit.
 4. Open voting: "3, 2, 1", everybody points, and someone marks the most voted or the tied ones. Secret: the phone goes around and each person votes, never for themselves.
 5. Tie: one more round and a second vote among the tied only. Another tie: the chameleon wins.
 6. The end reveals the chameleon, both words and, in secret voting, the votes. "Jogar de novo" keeps the names. No scoreboard.

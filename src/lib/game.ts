@@ -10,6 +10,7 @@ export interface GameConfig {
 	secretVoting: boolean;
 	questions: boolean;
 	notes: boolean;
+	randomStart: boolean;
 }
 
 export type MatchPhase =
@@ -58,7 +59,9 @@ export function createMatch(
 		groupWord,
 		phase: "word",
 		turn: 0,
-		firstPlayer: randomIndex(setup.players.length, rng),
+		firstPlayer: setup.config.randomStart
+			? randomIndex(setup.players.length, rng)
+			: 0,
 		round: 1,
 		answers: {},
 		votes: [],
@@ -71,9 +74,10 @@ export function getWord(match: Match, player: number) {
 	return player === match.chameleon ? match.chameleonWord : match.groupWord;
 }
 
-/** Each round starts with the next person. */
-export function getRoundOrder({ players, firstPlayer, round }: Match) {
-	return players.map((_, i) => (firstPlayer + round - 1 + i) % players.length);
+/** Only a random start rotates between rounds. */
+export function getRoundOrder({ players, firstPlayer, round, config }: Match) {
+	const start = config.randomStart ? firstPlayer + round - 1 : 0;
+	return players.map((_, i) => (start + i) % players.length);
 }
 
 export function getQuestion(

@@ -61,6 +61,7 @@ export const useGameStore = create<GameState>()(
 					secretVoting: false,
 					questions: false,
 					notes: false,
+					randomStart: true,
 				},
 				usedPairs: [],
 				skin: "leaf",
@@ -133,7 +134,17 @@ export const useGameStore = create<GameState>()(
 		}),
 		{
 			name: "palavreco:game",
-			version: 1,
+			version: 2,
+			migrate: (saved, version) => {
+				const state = saved as GameState;
+				if (version === 1) {
+					state.config.randomStart = true;
+					if (state.match) {
+						state.match.config.randomStart = true;
+					}
+				}
+				return state;
+			},
 			storage: createJSONStorage(() => safeStorage),
 		},
 	),

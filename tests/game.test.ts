@@ -14,19 +14,23 @@ import {
 	startVoting,
 } from "@/lib/game";
 
-function newMatch() {
-	return createMatch({
-		players: ["Ana", "Bruno", "Lúcia", "Rafa"],
-		config: {
-			hasHost: false,
-			hostName: "",
-			secretVoting: true,
-			questions: true,
-			notes: false,
+function newMatch(randomStart = true, rng = Math.random) {
+	return createMatch(
+		{
+			players: ["Ana", "Bruno", "Lúcia", "Rafa"],
+			config: {
+				hasHost: false,
+				hostName: "",
+				secretVoting: true,
+				questions: true,
+				notes: false,
+				randomStart,
+			},
+			words: ["horta", "floresta"],
+			questions: ["a?", "b?"],
 		},
-		words: ["horta", "floresta"],
-		questions: ["a?", "b?"],
-	});
+		rng,
+	);
 }
 
 function passEverybody(match: Match) {
@@ -52,6 +56,17 @@ describe("words", () => {
 });
 
 describe("rounds", () => {
+	it("keeps the word order every round when the draw is off", () => {
+		const first = passEverybody(newMatch(false, () => 0.8));
+		expect(first.firstPlayer).toBe(0);
+		expect(getRoundOrder(first)).toEqual([0, 1, 2, 3]);
+		expect(getRoundOrder(playAnotherRound(first))).toEqual([0, 1, 2, 3]);
+	});
+
+	it("draws the first speaker when enabled", () => {
+		expect(getRoundOrder(newMatch(true, () => 0.8))).toEqual([3, 0, 1, 2]);
+	});
+
 	it("goes from words to round to round end", () => {
 		const round = passEverybody(newMatch());
 		expect(round.phase).toBe("round");

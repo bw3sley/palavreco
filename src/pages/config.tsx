@@ -75,6 +75,16 @@ export function ConfigPage() {
 					}
 				/>
 				<SwitchField
+					title="Sortear quem começa"
+					description={
+						config.randomStart
+							? "Depois da primeira rodada, a vez de começar passa para a próxima pessoa."
+							: `${players[0]} começa todas as rodadas.`
+					}
+					checked={config.randomStart}
+					onCheckedChange={(randomStart) => updateConfig({ randomStart })}
+				/>
+				<SwitchField
 					title="Perguntas"
 					description={
 						hasHost
