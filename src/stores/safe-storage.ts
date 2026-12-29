@@ -1,4 +1,8 @@
+import { create } from "zustand";
 import type { StateStorage } from "zustand/middleware";
+
+/** True after a save fails, so the home page can warn that the match won't resume. */
+export const useSaveFailed = create(() => false);
 
 /** With no space left or in private mode the game goes on, it just can't be resumed later. */
 export const safeStorage: StateStorage = {
@@ -12,7 +16,9 @@ export const safeStorage: StateStorage = {
 	setItem(name, value) {
 		try {
 			localStorage.setItem(name, value);
-		} catch {}
+		} catch {
+			useSaveFailed.setState(true, true);
+		}
 	},
 	removeItem(name) {
 		try {
