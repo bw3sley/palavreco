@@ -13,7 +13,11 @@ export default defineConfig({
 		react(),
 		VitePWA({
 			registerType: "prompt",
-			workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },
+			workbox: {
+				globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+				// only used by link previews
+				globIgnores: ["share.png"],
+			},
 			manifest: {
 				name: "Palavreco",
 				short_name: "Palavreco",
