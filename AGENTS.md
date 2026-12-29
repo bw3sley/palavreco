@@ -27,12 +27,12 @@ npm run format:check  # oxfmt, only checks (used in CI)
 - **Skins:** the `--primary*` tokens have no value in the CSS. `src/lib/skin.ts` sets them, along with `data-theme`, on `<html>`.
 - **State:** Zustand with Immer. `game-store` and `theme-store` are saved to `localStorage`. When a saved shape changes, bump its `version`.
 - **PWA:** `vite-plugin-pwa` in `prompt` mode. New versions wait for the person to accept, so a match is never interrupted.
-- **Deploy:** Docker, with nginx serving `dist/` as non-root on port `8080` and health checks at `/health` (`docker/nginx.conf`). There is no SPA fallback, because the app only has `/`.
+- **Deploy:** Docker, with nginx serving `dist/` on port `80` and health checks at `/health` (`nginx.conf`). There is no SPA fallback, because the app only has `/`.
 
 ## Project Structure
 
 ```
-docker/               # nginx config of the image
+nginx.conf            # nginx config of the image
 public/               # app icons
 src/
   app.tsx             # picks the current page and applies the skin
