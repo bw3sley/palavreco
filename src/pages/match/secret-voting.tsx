@@ -8,6 +8,7 @@ import { PlayersPanel } from "@/components/players-panel";
 import { Button } from "@/components/ui/button";
 import { FlipCardButton } from "@/components/ui/flip-card";
 import { useDesktop } from "@/hooks/use-desktop";
+import { useOnLeave } from "@/hooks/use-on-leave";
 import { getCandidates, type Match } from "@/lib/game";
 import { useGameStore } from "@/stores/game-store";
 import { useUiStore } from "@/stores/ui-store";
@@ -25,6 +26,10 @@ export function SecretVoting({ match }: { match: Match }) {
 		hasEverybodyVoted ? "saved" : "waiting",
 	);
 	const [vote, setVote] = useState("");
+	useOnLeave(() => {
+		setVote("");
+		setStep("waiting");
+	}, step === "choosing");
 	const voter = step === "saved" ? votes.length - 1 : votes.length;
 
 	const frame = {
