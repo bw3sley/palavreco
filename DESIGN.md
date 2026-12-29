@@ -13,7 +13,7 @@ Main job of the most used screen: see your own word in secret and pass the phone
 - Host mode: types both words, coordinates, doesn't play or vote. The app draws the chameleon and which word they get. The host can hold a button to see the result.
 - Random mode: the app uses about 100 ready-made pairs, without repeating the used ones.
 - Questions: on by default with a host, off in random mode. The host asks out loud and can open “Dicas” for the pair’s 5 questions or 3 general ones for custom pairs. Random mode cycles through the pair’s 5 questions in the same shuffled order across rounds, tiebreakers and resumed games.
-- Notes: off by default. When on, the answer is typed on each person's turn and the list shows up before voting.
+- Notes: off by default. When on, each answer is typed or optionally dictated in Brazilian Portuguese on supported browsers (voice may require a network connection) and the list shows up before voting.
 - Voting: open (default) or secret.
 
 **Match**
@@ -103,7 +103,7 @@ Never look like: a kids' app, a corporate app, a horror game, casino or neon.
 - 2026-12-28 — The menu has "Recomeçar com outras palavras" and "Encerrar partida": removing one person midway could reveal the chameleon. Both ask for confirmation, since they lose the match.
 - 2026-12-28 — Seeing the word: a card, one tap flips it and another hides it. Chosen for being the easiest to understand.
 - 2026-12-28 — Desktop: the skin panel on the left shows only what is public. The computer stays still, so "Passe para" becomes "Chame".
-- 2026-12-28 — Theme: Claro, Escuro and Automático side by side, in the match menu and on the home screen. Paper still shows the old version.
+- 2026-12-28 — Theme: Claro, Escuro and Automático side by side, in the match menu and on the home screen.
 - 2026-12-28 — Lucide icons instead of hand-drawn ones.
 - 2026-12-28 — The game is called Palavreco. The chameleon stays as the mascot and as the name of who has the different word.
 - 2026-12-28 — Logo: the name in Bricolage 800, with the chameleon's half-closed eye as the last "o", in the skin of the match. Chosen for staying readable when small.

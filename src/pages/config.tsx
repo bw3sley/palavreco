@@ -96,7 +96,7 @@ export function ConfigPage() {
 				/>
 				<SwitchField
 					title="Anotar respostas"
-					description="Digite na vez de cada um e releia na hora de votar."
+					description="Anote na vez de cada um e releia na hora de votar."
 					checked={notes}
 					onCheckedChange={(checked) => updateConfig({ notes: checked })}
 				/>
