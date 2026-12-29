@@ -30,13 +30,13 @@ export function Layout({
 	}, [title]);
 
 	return (
-		<div className="desktop:grid desktop:min-h-dvh desktop:grid-cols-[var(--panel-width)_1fr]">
+		<div className="desktop:grid desktop:min-h-dvh desktop:grid-cols-[var(--panel-width)_minmax(0,1fr)]">
 			{isDesktop && (
 				<aside className="sticky top-0 grid h-dvh place-items-center overflow-hidden bg-primary text-primary-foreground dark:bg-primary-soft dark:text-foreground">
 					{panel}
 				</aside>
 			)}
-			<main className="mx-auto flex min-h-dvh w-full max-w-110 flex-col gap-4 px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] desktop:justify-center desktop:pt-22 desktop:pb-12 short:gap-3">
+			<main className="mx-auto flex min-h-dvh w-full max-w-110 min-w-0 flex-col gap-4 px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] desktop:justify-center desktop:pt-22 desktop:pb-12 short:gap-3">
 				{header}
 				{title && (
 					<div className="flex flex-col gap-1">

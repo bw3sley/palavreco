@@ -80,11 +80,26 @@
 
 	--default-transition-duration: 120ms;
 
-	--animate-flip: flip 240ms ease-out;
-	--animate-count: count 240ms ease-out;
-	--animate-sheet: rise 240ms ease-out;
-	--animate-rise: rise 420ms ease-out backwards;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--default-transition-timing-function: var(--ease-out);
+	--animate-backdrop: backdrop 240ms var(--ease-out);
+	--animate-modal: modal 240ms var(--ease-out);
+	--animate-flip: flip 240ms var(--ease-out);
+	--animate-count: count 240ms var(--ease-out);
+	--animate-sheet: rise 240ms cubic-bezier(0.32, 0.72, 0, 1);
+	--animate-rise: rise 240ms var(--ease-out) backwards;
 
+	@keyframes backdrop {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes modal {
+		from {
+			transform: scale(0.95);
+			opacity: 0;
+		}
+	}
 	@keyframes flip {
 		from {
 			transform: rotateY(90deg);

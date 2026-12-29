@@ -77,9 +77,9 @@ Never look like: a kids' app, a corporate app, a horror game, casino or neon.
 
 **Type** (Tailwind class: size/line): `3xl` word 40/44, `2xl` title 30/34, `xl` subtitle 22/28, in Bricolage 800; `lg` label 18/24 700, `base` body 16/24, `sm` small 14/20 500, in Figtree. A word that doesn't fit uses the title size.
 
-**Sizes:** spacing 4, 8, 12, 16, 20, 24, 32, 48; radius 8, 16, 24; side margin 20; column up to 440 px; buttons 56 px, including the 4 px edge; card up to 480 px tall on phones and 400 on desktop.
+**Sizes:** spacing 4, 8, 12, 16, 20, 24, 32, 48; radius 8, 16, 24; side margin 20; column up to 440 px; buttons 56 px, including the 4 px edge; cards normally reach 480 px on phones and 400 on desktop, growing as needed for enlarged text. Player names wrap in full in both lists.
 
-**Interaction:** 120, 240 and 420 ms; the mascot fades in 900 ms, linear. Pressed goes down 4 px. Focus: 3 px ring in the text color, 3 px away. Hover: 40% towards the edge color.
+**Interaction:** 120 ms for release, 160 ms for pressing, 240 ms for reveals and dialogs, and 250 ms for mascot poses. Camouflage takes 900 ms, linear. Each turn starts the same sequence of glances, blinks and pauses. Result reactions play once. Only the initial tap flips the word card. Holding and hiding are immediate. The result reveals the name, words and votes at 0, 80 and 140 ms. Pressed goes down 4 px. Focus: 3 px ring in the text color, 3 px away. Hover: 40% towards the edge color.
 
 **Desktop** (960 px and up): a 576 px panel on the left and the 440 px column on the right. "Passe para" becomes "Chame", "Toque" becomes "Clique", and holding also works with the space bar.
 

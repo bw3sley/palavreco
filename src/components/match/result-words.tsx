@@ -18,7 +18,7 @@ export function ResultWords({ match }: { match: Match }) {
 	];
 
 	return (
-		<div className="flex animate-rise gap-2 [animation-delay:120ms]">
+		<div className="flex animate-rise gap-2 [animation-delay:80ms]">
 			{words.map(({ label, word, box, text }) => (
 				<div
 					key={label}

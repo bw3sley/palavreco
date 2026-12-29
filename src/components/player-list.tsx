@@ -17,7 +17,7 @@ export function PlayerList({ players, onRemove }: PlayerListProps) {
 					<span className="w-9 shrink-0 text-sm font-medium text-muted-foreground">
 						{i + 1}
 					</span>
-					<span className="flex-1 truncate text-lg font-bold">{name}</span>
+					<span className="min-w-0 flex-1 py-1 text-lg font-bold">{name}</span>
 					<Button
 						variant="ghost"
 						size="icon"

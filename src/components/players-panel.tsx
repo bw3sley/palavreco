@@ -9,7 +9,7 @@ interface PlayersPanelProps {
 /** Whose turn it is. Only shows what everybody can know. */
 export function PlayersPanel({ title, names, current }: PlayersPanelProps) {
 	return (
-		<div className="flex max-h-full flex-col gap-4 overflow-auto">
+		<div className="flex max-h-full max-w-full min-w-0 flex-col gap-4 overflow-auto">
 			<h2 className="font-display text-2xl font-extrabold">{title}</h2>
 			<ol className="w-[min(384px,32vw)]">
 				{names.map((name, i) => (
@@ -21,7 +21,7 @@ export function PlayersPanel({ title, names, current }: PlayersPanelProps) {
 						<span className="grid w-6 shrink-0 place-items-center">
 							{i < current ? <Check className="size-5" /> : i + 1}
 						</span>
-						<span className="truncate">{name}</span>
+						<span className="min-w-0 py-1">{name}</span>
 					</li>
 				))}
 			</ol>

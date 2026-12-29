@@ -95,6 +95,6 @@ export const POSES: Record<PoseId, Pose> = {
 		pupilY: 0,
 		pupilSize: 1,
 		mouth: 1,
-		mouthOpen: 1,
+		mouthOpen: 0.45,
 	},
 };

@@ -124,108 +124,172 @@ function bandPath(spine: SpinePoint[], tip = 1) {
 	return `M${outer.join("L")}A${radius} ${round(radius * tip)} ${rotation} 0 0 ${inner.join("L")}Z`;
 }
 
-function circle(x: number, y: number, radius: number, fill: string) {
-	return `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" fill="${fill}"/>`;
-}
-
-function shape(path: string, fill: string) {
-	return `<path d="${path}" fill="${fill}"/>`;
-}
-
 /** The slice of the eye covered by an eyelid. `side` is -1 for the upper one, 1 for the lower. */
 function eyelid(
 	eye: { x: number; y: number; radius: number },
 	closed: number,
 	tilt: number,
 	side: -1 | 1,
-	fill: string,
 ) {
 	if (closed <= 0.01) {
-		return "";
+		return "M0 0";
 	}
 	const { x, y, radius } = eye;
 	const half = Math.acos(Math.max(-1, 1 - 2 * Math.min(closed, 0.999)));
 	const center = ((side * 90 + tilt) * Math.PI) / 180;
 	const point = (angle: number) =>
 		`${round(x + Math.cos(angle) * radius)} ${round(y + Math.sin(angle) * radius)}`;
-	return shape(
-		`M${point(center - half)}A${radius} ${radius} 0 ${half > Math.PI / 2 ? 1 : 0} 1 ${point(center + half)}Z`,
-		fill,
-	);
+	return `M${point(center - half)}A${radius} ${radius} 0 ${half > Math.PI / 2 ? 1 : 0} 1 ${point(center + half)}Z`;
 }
 
-function drawBody(pose: Pose, visible: string, hidden: string) {
-	const spine = buildSpine(pose.tail);
-	const colored = Math.max(0, Math.min(1, pose.color));
-	const end = Math.round(colored * (spine.length - 1));
-	let svg = shape(CREST, hidden) + shape(bandPath(spine), hidden);
-
-	if (colored >= 0.99) {
-		return svg + shape(bandPath(spine), visible);
-	}
-	if (end <= 1) {
-		return svg;
-	}
-	svg += shape(bandPath(spine.slice(0, end + 1), 0.35), visible);
-	for (const [ahead, side, size] of SPOTS) {
-		if (end + ahead >= spine.length) {
-			continue;
-		}
-		const [x, y, width] = spine[end + ahead];
-		const [beforeX, beforeY] = spine[end + ahead - 1];
-		const length = Math.hypot(x - beforeX, y - beforeY) || 1;
-		svg += circle(
-			x - ((y - beforeY) / length) * side * width,
-			y + ((x - beforeX) / length) * side * width,
-			size * width,
-			visible,
-		);
-	}
-	return svg;
-}
-
-function drawEye(pose: Pose, visible: string, eyelidColor: string) {
-	const eye = { x: 163, y: 57, radius: 33 };
-	const lid = { ...eye, radius: eye.radius + 0.6 };
-	const { pupilSize } = pose;
-	const pupilX = eye.x + pose.pupilX;
-	const pupilY = eye.y + pose.pupilY;
-	return (
-		circle(eye.x, eye.y, eye.radius + 7, visible) +
-		circle(eye.x, eye.y, eye.radius, EYE) +
-		circle(pupilX, pupilY, 13 * pupilSize, INK) +
-		circle(
-			pupilX + 4 * pupilSize,
-			pupilY - 5 * pupilSize,
-			3.6 * pupilSize,
-			EYE,
-		) +
-		eyelid(lid, pose.eyelid, pose.eyelidTilt, -1, eyelidColor) +
-		eyelid(lid, pose.lowerEyelid, 0, 1, eyelidColor)
-	);
-}
-
-function drawMouth({ mouth, mouthOpen }: Pose, color: string) {
+function drawMouth({ mouth, mouthOpen }: Pose) {
 	const y = 97 - mouth * 2;
 	if (mouthOpen > 0.05) {
-		return shape(
-			`M170 ${round(y - 3)}C184 ${round(y + 3)} 204 ${round(y + 2)} 221 ${round(y - 7)}C222 ${round(y + 14 * mouthOpen)} 178 ${round(y + 18 * mouthOpen)} 170 ${round(y - 3)}Z`,
-			color,
-		);
+		return `M170 ${round(y - 3)}C184 ${round(y + 3)} 204 ${round(y + 2)} 221 ${round(y - 7)}C222 ${round(y + 14 * mouthOpen)} 178 ${round(y + 18 * mouthOpen)} 170 ${round(y - 3)}Z`;
 	}
 	const curve = round(y + mouth * 9);
-	return `<path d="M178 ${round(y - mouth * 5)}C184 ${curve} 204 ${curve} 221 ${round(y - mouth * 3)}" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`;
+	return `M178 ${round(y - mouth * 5)}C184 ${curve} 204 ${curve} 221 ${round(y - mouth * 3)}`;
 }
 
-/** Contents of a 240x240 SVG. The less color in the pose, the closer to the background. */
-export function drawMascot(pose: Pose, [main, edge, soft]: SkinColors) {
-	const faded = Math.max(0, 1 - Math.max(0, Math.min(1, pose.color)) / 0.12);
-	const hidden = mixColors(edge, soft, faded);
-	const visible = mixColors(main, hidden, faded);
-	return (
-		drawBody(pose, visible, hidden) +
-		shape(HEAD, visible) +
-		drawEye(pose, visible, edge) +
-		drawMouth(pose, faded > 0.5 ? edge : INK)
-	);
+function set(node: SVGElement, attrs: Record<string, string | number>) {
+	for (const [key, value] of Object.entries(attrs)) {
+		if (node.getAttribute(key) !== String(value)) {
+			node.setAttribute(key, String(value));
+		}
+	}
+}
+
+/** Keep the drawing mounted. A blink never rebuilds the spiral. */
+export function createMascot(
+	root: SVGSVGElement,
+	[main, edge, soft]: SkinColors,
+) {
+	root.replaceChildren();
+	function add(
+		tag: string,
+		attrs: Record<string, string | number> = {},
+		parent: SVGElement = root,
+	) {
+		const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+		set(node, attrs);
+		parent.append(node);
+		return node;
+	}
+	const crest = add("path", { d: CREST });
+	const body = add("path");
+	const color = add("path");
+	const spots = SPOTS.map(() => add("circle"));
+	const head = add("path", { d: HEAD });
+	const lid = { x: 163, y: 57, radius: 33.6 };
+	const rim = add("circle", { cx: 163, cy: 57, r: 40 });
+	const eye = add("g");
+	add("circle", { cx: 163, cy: 57, r: 33, fill: EYE }, eye);
+	const pupil = add("g", {}, eye);
+	add("circle", { r: 13, fill: INK }, pupil);
+	add("circle", { cx: 4, cy: -5, r: 3.6, fill: EYE }, pupil);
+	const upper = add("path", { fill: edge }, eye);
+	const lower = add("path", { fill: edge }, eye);
+	const closed = add("path", {
+		d: "M140 57 Q163 75 186 57",
+		stroke: INK,
+		"stroke-width": 5,
+		"stroke-linecap": "round",
+	});
+	const mouth = add("path", { "stroke-width": 5, "stroke-linecap": "round" });
+	let previous: Pose | undefined;
+	let spine: SpinePoint[] = [];
+	let outline = "";
+	let ink = INK;
+
+	return function paint(pose: Pose) {
+		const last = previous;
+		previous = pose;
+		const tailChanged = last?.tail !== pose.tail;
+		const colorChanged = last?.color !== pose.color;
+		if (colorChanged) {
+			const faded = Math.max(0, 1 - pose.color / 0.12);
+			const hidden = mixColors(edge, soft, faded);
+			const visible = mixColors(main, hidden, faded);
+			ink = faded > 0.5 ? edge : INK;
+			for (const part of [crest, body]) {
+				set(part, { fill: hidden });
+			}
+			for (const part of [color, head, rim, ...spots]) {
+				set(part, { fill: visible });
+			}
+		}
+		if (tailChanged) {
+			spine = buildSpine(pose.tail);
+			outline = bandPath(spine);
+			set(body, { d: outline });
+		}
+		const end = Math.round(pose.color * (spine.length - 1));
+		if (
+			colorChanged ||
+			(tailChanged && end + 13 >= spine.length - TAIL_STEPS - 1)
+		) {
+			const full = pose.color >= 0.99;
+			set(color, {
+				d: full
+					? outline
+					: end <= 1
+						? "M0 0"
+						: bandPath(spine.slice(0, end + 1), 0.35),
+			});
+			SPOTS.forEach(([ahead, side, size], i) => {
+				const index = end + ahead;
+				if (full || end <= 1 || index >= spine.length) {
+					set(spots[i], { r: 0 });
+					return;
+				}
+				const [x, y, width] = spine[index];
+				const [bx, by] = spine[index - 1];
+				const offset = (side * width) / (Math.hypot(x - bx, y - by) || 1);
+				set(spots[i], {
+					cx: round(x - (y - by) * offset),
+					cy: round(y + (x - bx) * offset),
+					r: round(size * width),
+				});
+			});
+		}
+		if (
+			last?.pupilX !== pose.pupilX ||
+			last.pupilY !== pose.pupilY ||
+			last.pupilSize !== pose.pupilSize
+		) {
+			set(pupil, {
+				transform: `translate(${163 + pose.pupilX} ${57 + pose.pupilY}) scale(${pose.pupilSize})`,
+			});
+		}
+		if (last?.eyelid !== pose.eyelid || last.eyelidTilt !== pose.eyelidTilt) {
+			set(upper, { d: eyelid(lid, pose.eyelid, pose.eyelidTilt, -1) });
+		}
+		if (
+			last?.eyelid !== pose.eyelid ||
+			last.lowerEyelid !== pose.lowerEyelid ||
+			colorChanged
+		) {
+			const blink = Math.max(
+				0,
+				Math.min(1, (pose.eyelid + pose.lowerEyelid - 0.8) / 0.14),
+			);
+			set(eye, { opacity: 1 - blink });
+			set(closed, { opacity: blink, stroke: ink });
+		}
+		if (last?.lowerEyelid !== pose.lowerEyelid) {
+			set(lower, { d: eyelid(lid, pose.lowerEyelid, 0, 1) });
+		}
+		if (
+			colorChanged ||
+			last?.mouth !== pose.mouth ||
+			last.mouthOpen !== pose.mouthOpen
+		) {
+			const open = pose.mouthOpen > 0.05;
+			set(mouth, {
+				d: drawMouth(pose),
+				fill: open ? ink : "none",
+				stroke: open ? "none" : ink,
+			});
+		}
+	};
 }

@@ -45,6 +45,6 @@ To add a dialog:
 
 ## Pitfalls
 
-- `Mascot` redraws its SVG on every frame, so a click that starts on it would be lost. Keep its `pointer-events-none`.
+- Keep `pointer-events-none` on `Mascot` so the card owns the tap. Update the existing SVG parts during animation.
 - `useBanner` must stay in `App`: the browser offers the installation only once.
 - Give effects a body with braces. In newer browsers `window.scrollTo` returns a Promise, and React would take it as a cleanup.

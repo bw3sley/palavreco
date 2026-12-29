@@ -3,8 +3,12 @@ import { useMedia } from "react-use";
 import { POSES, type Pose, type PoseId } from "@/constants/poses";
 import type { SkinColors } from "@/constants/skins";
 import { useDarkMode } from "@/hooks/use-dark-mode";
-import { drawMascot, mixPoses } from "@/lib/mascot-drawing";
-import { animatePose } from "@/lib/mascot-motion";
+import { createMascot } from "@/lib/mascot-drawing";
+import {
+	animatePose,
+	initialPose,
+	reactionDuration,
+} from "@/lib/mascot-motion";
 import { getMascotColors, type MascotSurface } from "@/lib/skin";
 import { cn } from "@/lib/utils";
 import { useGameStore } from "@/stores/game-store";
@@ -28,17 +32,17 @@ export function Mascot({ pose, surface = "page", className }: MascotProps) {
 	const skin = useGameStore((state) => state.skin);
 	const isDark = useDarkMode();
 	const svg = useRef<SVGSVGElement>(null);
-	const current = useRef<Pose>(POSES.suspicious);
+	const current = useRef<Pose>(initialPose(pose));
 	const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
 	const palette = getMascotColors(skin, isDark, surface).join();
 
 	useEffect(() => {
 		const skinColors = palette.split(",") as SkinColors;
-		const paint = (next: Pose) => {
-			if (svg.current) {
-				svg.current.innerHTML = drawMascot(next, skinColors);
-			}
-		};
+		const root = svg.current;
+		if (!root) {
+			return;
+		}
+		const paint = createMascot(root, skinColors);
 		if (reducedMotion) {
 			current.current = POSES[pose];
 			paint(POSES[pose]);
@@ -47,20 +51,20 @@ export function Mascot({ pose, surface = "page", className }: MascotProps) {
 
 		const from = current.current;
 		const start = performance.now();
-		// fading into the background is slower and linear
-		const duration = pose === "hidden" ? 900 : 420;
 		let lastPaint = -Infinity;
 		let frame = 0;
 		const step = (ms: number) => {
-			frame = requestAnimationFrame(step);
-			if (ms - lastPaint < FRAME_MS - 2) {
+			const elapsed = Math.max(0, ms - start);
+			const finished = elapsed >= reactionDuration(pose);
+			if (!finished) {
+				frame = requestAnimationFrame(step);
+			}
+			if (!finished && ms - lastPaint < FRAME_MS - 2) {
 				return;
 			}
 			lastPaint = ms;
-			const t = Math.min(1, Math.max(0, ms - start) / duration);
-			const eased = pose === "hidden" ? t : 1 - (1 - t) ** 3;
-			current.current = mixPoses(from, POSES[pose], eased);
-			paint(animatePose(current.current, pose, ms));
+			current.current = animatePose(from, pose, elapsed);
+			paint(current.current);
 		};
 		step(start);
 		return () => cancelAnimationFrame(frame);
@@ -72,7 +76,6 @@ export function Mascot({ pose, surface = "page", className }: MascotProps) {
 			viewBox="0 0 240 240"
 			fill="none"
 			aria-hidden="true"
-			// redrawn on every frame: a click that started on it would be lost
 			className={cn(
 				"pointer-events-none aspect-square w-full",
 				SURFACE_STYLES[surface],

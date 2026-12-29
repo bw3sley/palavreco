@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 const flipCardVariants = tv({
 	slots: {
-		root: "group/card flex w-full rounded-3xl text-foreground perspective-[1200px] data-hold:touch-none data-hold:[-webkit-touch-callout:none] desktop:h-100 desktop:flex-none",
-		face: "flex w-full animate-flip flex-col items-center rounded-3xl border-2 border-b-8 px-6 py-8 text-center transition-[translate]",
+		root: "group/card flex w-full rounded-3xl text-foreground perspective-[1200px] data-hold:touch-none data-hold:[-webkit-touch-callout:none] desktop:min-h-100 desktop:flex-none",
+		face: "flex w-full flex-col items-center rounded-3xl border-2 border-b-8 px-6 py-8 text-center transition-[translate]",
 	},
 	variants: {
 		side: {
@@ -15,7 +15,7 @@ const flipCardVariants = tv({
 			},
 		},
 		size: {
-			md: { root: "mt-2 h-[clamp(300px,100dvh-300px,480px)] flex-none" },
+			md: { root: "mt-2 min-h-[clamp(300px,100dvh-300px,480px)] flex-none" },
 			/** takes the space left on the page */
 			fill: { root: "flex-[1_1_300px]" },
 		},
@@ -35,9 +35,9 @@ type FlipCardVariants = Omit<
 >;
 
 type FlipCardProps = ComponentPropsWithRef<"div"> & FlipCardVariants;
-type FlipCardButtonProps = ComponentPropsWithRef<"button"> & FlipCardVariants;
+type FlipCardButtonProps = ComponentPropsWithRef<"button"> &
+	FlipCardVariants & { flip?: boolean };
 
-/** The key replays the flip whenever the side changes. */
 function FlipCard({
 	className,
 	side,
@@ -49,15 +49,14 @@ function FlipCard({
 
 	return (
 		<div className={cn(root(), className)} {...props}>
-			<div key={side} className={face()}>
-				{children}
-			</div>
+			<div className={face()}>{children}</div>
 		</div>
 	);
 }
 
 /** The whole card is the click target. */
 function FlipCardButton({
+	flip,
 	className,
 	side,
 	size,
@@ -68,7 +67,7 @@ function FlipCardButton({
 
 	return (
 		<button type="button" className={cn(root(), className)} {...props}>
-			<span key={side} className={face()}>
+			<span className={face({ className: flip && "animate-flip" })}>
 				{children}
 			</span>
 		</button>

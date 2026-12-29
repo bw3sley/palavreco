@@ -83,6 +83,7 @@ export function WordReveal({ match }: { match: Match }) {
 		>
 			<FlipCardButton
 				data-testid="word-card"
+				flip={step === "reading"}
 				side={isVisible ? "front" : "back"}
 				{...(isDone
 					? holdProps

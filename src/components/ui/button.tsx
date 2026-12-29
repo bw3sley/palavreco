@@ -4,7 +4,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 import { cn } from "@/lib/utils";
 
 const raised =
-	"border-2 border-b-4 active:translate-y-1 active:border-b-transparent data-[hold=on]:translate-y-1 data-[hold=on]:border-transparent data-[hold=on]:bg-border";
+	"border-2 border-b-4 active:translate-y-1 active:duration-160 data-[hold=on]:duration-160 active:border-b-transparent data-[hold=on]:translate-y-1 data-[hold=on]:border-transparent data-[hold=on]:bg-border";
 
 const buttonVariants = tv({
 	base: "flex shrink-0 items-center justify-center gap-2 rounded-2xl text-center font-bold transition-[translate,background-color] disabled:pointer-events-none disabled:border-transparent disabled:bg-secondary disabled:text-disabled data-hold:touch-none data-hold:[-webkit-touch-callout:none] [&_svg]:shrink-0",

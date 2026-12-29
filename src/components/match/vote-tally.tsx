@@ -2,7 +2,7 @@ import { countVotes, type Match } from "@/lib/game";
 
 export function VoteTally({ match }: { match: Match }) {
 	return (
-		<ul className="animate-rise [animation-delay:240ms]">
+		<ul className="animate-rise [animation-delay:140ms]">
 			{countVotes(match).map(({ player, voters }) => (
 				<li
 					key={player}
