@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { safeStorage, useSaveFailed } from "@/stores/safe-storage";
+import { GAME_KEY, safeStorage, useSaveFailed } from "@/stores/safe-storage";
 
 describe("safe storage", () => {
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		useSaveFailed.setState(false, true);
 	});
 
 	it("flags a failed save instead of throwing", () => {
@@ -12,7 +13,13 @@ describe("safe storage", () => {
 				throw new Error("QuotaExceededError");
 			},
 		});
-		expect(() => safeStorage.setItem("key", "value")).not.toThrow();
+		safeStorage.setItem("palavreco:theme", "dark");
+		expect(useSaveFailed.getState()).toBe(false);
+		safeStorage.setItem(GAME_KEY, "value");
+		vi.stubGlobal("localStorage", { setItem: vi.fn() });
+		safeStorage.setItem("palavreco:theme", "dark");
 		expect(useSaveFailed.getState()).toBe(true);
+		safeStorage.setItem(GAME_KEY, "value");
+		expect(useSaveFailed.getState()).toBe(false);
 	});
 });

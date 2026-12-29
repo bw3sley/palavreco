@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { immer } from "zustand/middleware/immer";
 import { safeStorage } from "@/stores/safe-storage";
 
 export type Theme = "light" | "dark" | "system";
@@ -13,14 +12,11 @@ interface ThemeState {
 
 export const useThemeStore = create<ThemeState>()(
 	persist(
-		immer((set) => ({
+		(set) => ({
 			theme: "system",
 
-			setTheme: (theme) =>
-				set((state) => {
-					state.theme = theme;
-				}),
-		})),
+			setTheme: (theme) => set({ theme }),
+		}),
 		{
 			name: "palavreco:theme",
 			version: 1,

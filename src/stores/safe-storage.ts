@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import type { StateStorage } from "zustand/middleware";
 
+export const GAME_KEY = "palavreco:game";
+
 /** True after a save fails, so the home page can warn that the match won't resume. */
 export const useSaveFailed = create(() => false);
 
@@ -16,8 +18,13 @@ export const safeStorage: StateStorage = {
 	setItem(name, value) {
 		try {
 			localStorage.setItem(name, value);
+			if (name === GAME_KEY) {
+				useSaveFailed.setState(false, true);
+			}
 		} catch {
-			useSaveFailed.setState(true, true);
+			if (name === GAME_KEY) {
+				useSaveFailed.setState(true, true);
+			}
 		}
 	},
 	removeItem(name) {

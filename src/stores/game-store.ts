@@ -15,7 +15,7 @@ import {
 	startVoting,
 } from "@/lib/game";
 import { drawUnused, shuffle } from "@/lib/random";
-import { safeStorage } from "@/stores/safe-storage";
+import { GAME_KEY, safeStorage } from "@/stores/safe-storage";
 
 interface GameState {
 	players: string[];
@@ -130,7 +130,7 @@ export const useGameStore = create<GameState>()(
 			};
 		}),
 		{
-			name: "palavreco:game",
+			name: GAME_KEY,
 			version: 2,
 			migrate: (saved, version) => {
 				const state = saved as GameState;
