@@ -6,15 +6,17 @@ import { SecretVoting } from "@/pages/match/secret-voting";
 import { Tie } from "@/pages/match/tie";
 import { WordReveal } from "@/pages/match/word-reveal";
 import { useGameStore } from "@/stores/game-store";
+import { useUiStore } from "@/stores/ui-store";
 
 export function MatchPage() {
 	const match = useGameStore((state) => state.match);
+	const matchKey = useUiStore((state) => state.matchKey);
 	if (!match) {
 		return null;
 	}
 
 	// resets the page for each person: nothing is left for the next one to see
-	const key = `${match.phase}-${match.round}-${match.turn}`;
+	const key = `${matchKey}-${match.phase}-${match.round}-${match.turn}`;
 
 	switch (match.phase) {
 		case "word":

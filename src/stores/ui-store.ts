@@ -16,6 +16,8 @@ export type DialogId =
 interface UiState {
 	page: PageId;
 	dialog: DialogId | null;
+	/** changes on every restart, so the match page starts clean */
+	matchKey: number;
 
 	goTo(page: PageId): void;
 	openDialog(dialog: DialogId): void;
@@ -29,6 +31,7 @@ export const useUiStore = create<UiState>()(
 	immer((set, get) => ({
 		page: "home",
 		dialog: null,
+		matchKey: 0,
 
 		goTo: (page) => set({ page, dialog: null }),
 		openDialog: (dialog) => set({ dialog }),
@@ -41,6 +44,9 @@ export const useUiStore = create<UiState>()(
 				return;
 			}
 			startRandomMatch();
+			set((state) => {
+				state.matchKey++;
+			});
 			get().goTo("match");
 		},
 
