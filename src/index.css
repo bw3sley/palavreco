@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* short phones */
+@custom-variant short (@media (max-height: 700px) and (max-width: 959px));
+
+/*
+ * Neutral tokens change with the theme. The skin tokens (--primary, --primary-edge,
+ * --primary-soft, --primary-text and --primary-foreground) change on every match,
+ * so src/lib/skin.ts sets them on <html>, along with data-theme.
+ */
+:root {
+	--background: #ffffff;
+	--foreground: #17201b;
+	--secondary: #f3f6f4;
+	--muted-foreground: #4c5851;
+	--placeholder: #66716a;
+	--disabled: #a3ada7;
+	--border: #dde4df;
+	--input: #87928c;
+	--destructive: #b3261e;
+	--overlay: rgb(23 32 27 / 0.6);
+	--panel-width: min(576px, 40vw);
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--background: #141a17;
+	--foreground: #f2f6f3;
+	--secondary: #1f2723;
+	--muted-foreground: #a9b5ae;
+	--placeholder: #84918a;
+	--disabled: #5f6b64;
+	--border: #2f3a34;
+	--input: #6e7b74;
+	--destructive: #ff9c91;
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-secondary: var(--secondary);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-placeholder: var(--placeholder);
+	--color-disabled: var(--disabled);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-destructive: var(--destructive);
+	--color-overlay: var(--overlay);
+	--color-primary: var(--primary);
+	--color-primary-edge: var(--primary-edge);
+	--color-primary-soft: var(--primary-soft);
+	--color-primary-text: var(--primary-text);
+	--color-primary-foreground: var(--primary-foreground);
+}
+
+@theme {
+	--breakpoint-*: initial;
+	--breakpoint-desktop: 960px;
+
+	--font-sans: "Figtree Variable", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+	--text-*: initial;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.25rem;
+	--text-base: 1rem;
+	--text-base--line-height: 1.5rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.5rem;
+	--text-xl: 1.375rem;
+	--text-xl--line-height: 1.75rem;
+	--text-2xl: 1.875rem;
+	--text-2xl--line-height: 2.125rem;
+	--text-3xl: 2.5rem;
+	--text-3xl--line-height: 2.75rem;
+	--text-9xl: 15rem;
+	--text-9xl--line-height: 13.75rem;
+
+	--default-transition-duration: 120ms;
+
+	--animate-flip: flip 240ms ease-out;
+	--animate-count: count 240ms ease-out;
+	--animate-sheet: rise 240ms ease-out;
+	--animate-rise: rise 420ms ease-out backwards;
+
+	@keyframes flip {
+		from {
+			transform: rotateY(90deg);
+		}
+	}
+	@keyframes count {
+		from {
+			transform: scale(1.3);
+			opacity: 0;
+		}
+	}
+	@keyframes rise {
+		from {
+			transform: translateY(16px);
+			opacity: 0;
+		}
+	}
+}
+
+@layer base {
+	html {
+		@apply bg-background;
+	}
+	body {
+		@apply overscroll-none bg-background font-sans text-base wrap-anywhere text-foreground antialiased;
+		-webkit-tap-highlight-color: transparent;
+	}
+	button {
+		@apply cursor-pointer touch-manipulation select-none disabled:cursor-default;
+	}
+	:focus-visible {
+		@apply outline-3 outline-offset-3 outline-foreground;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+}
