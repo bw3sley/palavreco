@@ -9,6 +9,7 @@ export type DialogId =
 	| "theme"
 	| "help"
 	| "answers"
+	| "tips"
 	| "restart"
 	| "end-match";
 

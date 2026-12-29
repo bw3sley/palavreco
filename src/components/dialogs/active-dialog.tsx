@@ -3,6 +3,7 @@ import { ConfirmDialog } from "@/components/dialogs/confirm-dialog";
 import { HelpDialog } from "@/components/dialogs/help-dialog";
 import { MenuDialog } from "@/components/dialogs/menu-dialog";
 import { ThemeDialog } from "@/components/dialogs/theme-dialog";
+import { TipsDialog } from "@/components/dialogs/tips-dialog";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useUiStore } from "@/stores/ui-store";
 
@@ -20,6 +21,7 @@ export function ActiveDialog() {
 				{dialog === "theme" && <ThemeDialog />}
 				{dialog === "help" && <HelpDialog />}
 				{dialog === "answers" && <AnswersDialog />}
+				{dialog === "tips" && <TipsDialog />}
 				{dialog === "restart" && (
 					<ConfirmDialog
 						title="Recomeçar com outras palavras?"

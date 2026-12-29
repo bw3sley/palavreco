@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getQuestion } from "@/lib/game";
+import { getQuestionTips } from "@/lib/question-tips";
 import { useGameStore } from "@/stores/game-store";
 
 const initialState = useGameStore.getInitialState();
@@ -26,7 +28,10 @@ describe("game store", () => {
 		expect(game().match?.questions).toEqual([]);
 		game().updateConfig({ questions: true });
 		game().startRandomMatch();
-		expect(game().match?.questions.length).toBeGreaterThan(3);
+		const match = game().match!;
+		const tips = getQuestionTips(match.groupWord, match.chameleonWord);
+		expect(match.questions.toSorted()).toEqual(tips.toSorted());
+		expect(getQuestion(match, 6)).toBe(getQuestion(match, 1));
 	});
 
 	it("keeps players and options when the match ends", () => {

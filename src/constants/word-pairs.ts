@@ -1,10 +1,12 @@
-/** Two similar words and 3 questions that work for both. */
+/** Two similar words and 5 questions that work for both. */
 export type WordPair = [
 	wordA: string,
 	wordB: string,
 	questionA: string,
 	questionB: string,
 	questionC: string,
+	questionD: string,
+	questionE: string,
 ];
 
 export const WORD_PAIRS: WordPair[] = [
@@ -15,6 +17,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que ocasião você come isso?",
 		"O que não pode faltar nisso?",
 		"Você faz em casa ou compra pronto?",
+		"Que ingrediente você tiraria?",
+		"Como você esquenta o que sobrou?",
 	],
 	[
 		"Café",
@@ -22,6 +26,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que hora do dia isso cai bem?",
 		"O que combina com isso?",
 		"Que lembrança isso traz?",
+		"Como você adoça essa bebida?",
+		"Qual é a temperatura ideal para beber?",
 	],
 	[
 		"Brigadeiro",
@@ -29,6 +35,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que festa você espera encontrar isso?",
 		"Quantos você come de uma vez?",
 		"Qual é a textura disso?",
+		"Como você enrolaria esse doce?",
+		"Quantos desses doces cabem numa festa pequena?",
 	],
 	[
 		"Pão de queijo",
@@ -36,6 +44,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você compra isso?",
 		"O que você bebe junto?",
 		"Com que frequência você come isso?",
+		"Que bebida acompanha esse salgado?",
+		"Como fica a massa depois que esfria?",
 	],
 	[
 		"Sorvete",
@@ -43,6 +53,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Qual é o seu sabor preferido?",
 		"Em que lugar é mais gostoso comer isso?",
 		"Que problema isso costuma dar?",
+		"Como evitar que derreta rápido?",
+		"Que sabor você inventaria?",
 	],
 	[
 		"Feijoada",
@@ -50,6 +62,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que dia da semana isso combina?",
 		"Quem você chamaria para comer junto?",
 		"O que você faz depois de comer isso?",
+		"Quem costuma cuidar do preparo?",
+		"Que acompanhamento você serviria primeiro?",
 	],
 	[
 		"Melancia",
@@ -57,6 +71,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que época isso é melhor?",
 		"Como você escolhe um bom?",
 		"O que dá trabalho nisso?",
+		"Como escolher uma fruta madura?",
+		"Como você cortaria essa fruta?",
 	],
 	[
 		"Limão",
@@ -64,6 +80,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para que você usa isso?",
 		"Que cara você faz ao provar?",
 		"Quantos você tem em casa agora?",
+		"Como você aproveitaria a casca?",
+		"Como é o cheiro quando você corta?",
 	],
 	[
 		"Hambúrguer",
@@ -71,6 +89,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você coloca nisso?",
 		"Onde se come o melhor?",
 		"Dá para comer sem se sujar?",
+		"Que molho você colocaria no pão?",
+		"Como comer sem sujar as mãos?",
 	],
 	[
 		"Pipoca",
@@ -78,6 +98,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz enquanto come isso?",
 		"Doce ou salgado?",
 		"Onde vendem isso na rua?",
+		"Como dividir esse petisco com a turma?",
+		"Que tempero você acrescentaria?",
 	],
 	[
 		"Bolo",
@@ -85,6 +107,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quem faz o melhor que você já comeu?",
 		"Qual recheio você prefere?",
 		"Quando isso aparece na sua casa?",
+		"Como você decoraria por cima?",
+		"Qual seria o recheio ideal?",
 	],
 	[
 		"Arroz",
@@ -92,6 +116,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Qual é o segredo para fazer bem?",
 		"Com o que você come isso?",
 		"O que acontece quando dá errado?",
+		"Como saber se já cozinhou demais?",
+		"Como aproveitar as sobras do almoço?",
 	],
 	[
 		"Mel",
@@ -99,6 +125,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que você passa isso?",
 		"Onde você guarda isso?",
 		"Quanto tempo dura na sua casa?",
+		"Como você espalharia no pão?",
+		"Onde você guardaria o pote aberto?",
 	],
 	[
 		"Água de coco",
@@ -106,6 +134,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você tomaria isso agora?",
 		"Quando dá mais vontade?",
 		"Como isso é servido?",
+		"Como é feito o preparo na hora?",
+		"Que lanche acompanha essa bebida?",
 	],
 	[
 		"Açaí",
@@ -113,6 +143,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você mistura nisso?",
 		"Em que hora do dia você toma?",
 		"Isso é lanche ou refeição?",
+		"Que fruta você misturaria junto?",
+		"Como deixar a mistura mais cremosa?",
 	],
 	[
 		"Queijo",
@@ -120,6 +152,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com o que isso combina?",
 		"Como você prefere: puro ou dentro de algo?",
 		"Quanto tempo dura na sua geladeira?",
+		"Como você cortaria para um sanduíche?",
+		"Como saber se ainda está fresco?",
 	],
 	[
 		"Pastel",
@@ -127,6 +161,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Qual é o melhor recheio?",
 		"Onde você come isso?",
 		"Qual é o risco da primeira mordida?",
+		"Como saber se a massa ficou boa?",
+		"Que recheio você evitaria?",
 	],
 	[
 		"Chocolate",
@@ -134,6 +170,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando dá vontade de comer isso?",
 		"Você divide com alguém?",
 		"O que acontece se você deixar no bolso?",
+		"Que sobremesa você faria com esse doce?",
+		"Como dividir um pedaço sem fazer sujeira?",
 	],
 	[
 		"Morango",
@@ -141,6 +179,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que sobremesa isso aparece?",
 		"O que essa cor lembra?",
 		"Você come puro?",
+		"Como você usaria essa fruta num bolo?",
+		"Como escolher as melhores na feira?",
 	],
 	[
 		"Alho",
@@ -148,6 +188,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que acontece quando você mexe com isso?",
 		"Em que prato não pode faltar?",
 		"O que as pessoas reclamam disso?",
+		"Como tirar o cheiro das mãos?",
+		"Em que momento do preparo entra esse tempero?",
 	],
 
 	// home
@@ -157,6 +199,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você mais faz aí?",
 		"Quem mais usa isso na sua casa?",
 		"Como seria o seu ideal?",
+		"Como você escolheria o tecido?",
+		"Que posição dá mais conforto?",
 	],
 	[
 		"Geladeira",
@@ -164,6 +208,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que tem dentro do seu?",
 		"Quantas vezes por dia você abre?",
 		"O que acontece se parar de funcionar?",
+		"O que você guardaria na parte de cima?",
+		"O que acontece se faltar energia por horas?",
 	],
 	[
 		"Chuveiro",
@@ -171,6 +217,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quanto tempo você fica ali?",
 		"O que você pensa enquanto usa?",
 		"Qual é a temperatura certa?",
+		"Como economizar água durante o banho?",
+		"Qual seria a temperatura perfeita da água?",
 	],
 	[
 		"Garfo",
@@ -178,6 +226,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você come com isso?",
 		"O que não dá para comer com isso?",
 		"Onde some a maioria deles?",
+		"Que comida seria difícil comer com isso?",
+		"Como você seguraria esse talher?",
 	],
 	[
 		"Travesseiro",
@@ -185,6 +235,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Como é o seu preferido?",
 		"Você leva em viagem?",
 		"Como você fica sem isso?",
+		"Como saber se está na hora de lavar?",
+		"Que tecido ajuda a dormir melhor?",
 	],
 	[
 		"Vassoura",
@@ -192,6 +244,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você usa isso?",
 		"Quem mais usa na sua casa?",
 		"O que é chato nisso?",
+		"Qual canto da casa dá mais trabalho?",
+		"Como tirar a sujeira que se acumula depois do uso?",
 	],
 	[
 		"Espelho",
@@ -199,6 +253,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você vê ali?",
 		"Em que cômodo é mais importante?",
 		"Como você limpa isso?",
+		"Como limpar sem deixar marcas?",
+		"Em que altura você instalaria na parede?",
 	],
 	[
 		"Relógio de parede",
@@ -206,6 +262,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você olha para isso?",
 		"Onde fica na sua casa?",
 		"Dá para viver sem?",
+		"O que faz você olhar para a parede?",
+		"Que tipo de número aparece ali?",
 	],
 	[
 		"Vela",
@@ -213,6 +271,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você precisa disso?",
 		"Onde você guarda isso?",
 		"Que clima isso cria?",
+		"Onde guardar para uma queda de energia?",
+		"O que faz a luz acabar?",
 	],
 	[
 		"Ventilador",
@@ -220,6 +280,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que época você mais usa?",
 		"Que briga isso causa em casa?",
 		"Você dorme com isso ligado?",
+		"Onde você instalaria no quarto?",
+		"Como isso afeta a conta de luz?",
 	],
 	[
 		"Fogão",
@@ -227,6 +289,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você prepara nele?",
 		"Que acidente já aconteceu com isso?",
 		"Quantas vezes por dia você usa?",
+		"Que prato você prepararia em poucos minutos?",
+		"Como limpar depois de um respingo?",
 	],
 	[
 		"Escada",
@@ -234,6 +298,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você encontra isso?",
 		"O que dá medo nisso?",
 		"O que você faz enquanto usa?",
+		"Como seria subir com compras pesadas?",
+		"O que atrasa a subida?",
 	],
 	[
 		"Chave",
@@ -241,6 +307,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que acontece quando você perde?",
 		"Com quem você divide a sua?",
 		"Quantas você tem?",
+		"Como evitar perder o acesso?",
+		"Com quem você compartilharia o acesso?",
 	],
 	[
 		"Toalha",
@@ -248,6 +316,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com que frequência você troca?",
 		"Como deve ser ao toque?",
 		"Onde você estende isso?",
+		"Como dobrar depois de lavar?",
+		"Que tecido seca mais rápido no varal?",
 	],
 	[
 		"Panela",
@@ -255,6 +325,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz nela?",
 		"O que estraga isso?",
 		"Quem usa mais na sua casa?",
+		"Que utensílio você usaria para mexer a comida?",
+		"Como tirar a comida grudada no fundo?",
 	],
 
 	// nature and places
@@ -264,6 +336,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você costuma encontrar isso?",
 		"Que barulho se ouve lá?",
 		"O que você levaria para passar o dia lá?",
+		"Que bichinhos você encontraria entre as folhas?",
+		"Como a falta de chuva afeta esse lugar?",
 	],
 	[
 		"Praia",
@@ -271,6 +345,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você leva para lá?",
 		"O que estraga o passeio?",
 		"Quem você convidaria?",
+		"O que levar para passar a tarde na água?",
+		"Como tirar a água do ouvido depois de nadar?",
 	],
 	[
 		"Rio",
@@ -278,6 +354,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que dá para fazer lá?",
 		"O que vive lá dentro?",
 		"Você entraria sem medo?",
+		"Que bicho vive perto da margem?",
+		"Como atravessar sem se molhar?",
 	],
 	[
 		"Montanha",
@@ -285,6 +363,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Você subiria?",
 		"O que você veria lá de cima?",
 		"Que perigo tem lá?",
+		"O que você veria do topo?",
+		"O que torna a subida perigosa?",
 	],
 	[
 		"Chuva",
@@ -292,6 +372,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você veste quando isso acontece?",
 		"O que você gosta de fazer nessa hora?",
 		"O que isso atrapalha?",
+		"O que muda nas ruas quando começa a cair?",
+		"Como proteger os pés nesse clima?",
 	],
 	[
 		"Sol",
@@ -299,6 +381,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você repara nisso?",
 		"Que música ou história fala disso?",
 		"O que mudaria se sumisse?",
+		"Como aparece num desenho do céu?",
+		"O que muda quando uma nuvem passa na frente?",
 	],
 	[
 		"Arco-íris",
@@ -306,6 +390,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você viu o mais bonito?",
 		"Com quem você gostaria de ver?",
 		"Quanto tempo isso dura?",
+		"De onde você tiraria uma foto do céu?",
+		"Quanto tempo dura a melhor parte do espetáculo?",
 	],
 	[
 		"Deserto",
@@ -313,6 +399,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você levaria para lá?",
 		"Quanto tempo você aguentaria?",
 		"De que você sentiria falta?",
+		"O que você levaria para sobreviver por lá?",
+		"Como conseguir água potável nesse lugar?",
 	],
 	[
 		"Fazenda",
@@ -320,6 +408,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faria lá num fim de semana?",
 		"Que cheiro tem lá?",
 		"Que bichos você encontraria?",
+		"Que tarefa começa bem cedo no campo?",
+		"Que barulho chega pela janela de manhã?",
 	],
 	[
 		"Parque",
@@ -327,6 +417,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz lá?",
 		"Qual é o melhor horário para ir?",
 		"Quem frequenta esse lugar?",
+		"Onde você sentaria para descansar?",
+		"Que brincadeira combina com esse espaço ao ar livre?",
 	],
 	[
 		"Rosa",
@@ -334,6 +426,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para quem você daria isso?",
 		"O que chama a atenção nela?",
 		"Em que lugar ficaria bonito?",
+		"Como você montaria um buquê?",
+		"Que cuidados a planta precisa receber?",
 	],
 	[
 		"Estrela",
@@ -341,6 +435,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Você iria até lá?",
 		"Qual você conhece pelo nome?",
 		"O que isso faz você pensar?",
+		"Como localizar no céu à noite?",
+		"Que equipamento ajuda a observar de longe?",
 	],
 	[
 		"Trovão",
@@ -348,6 +444,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Como você reage?",
 		"Quem tem medo disso?",
 		"Quando isso acontece mais?",
+		"Como os animais reagem ao barulho?",
+		"O que você vê antes de ouvir o estrondo?",
 	],
 	[
 		"Caverna",
@@ -355,6 +453,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Você entraria sem companhia?",
 		"O que você levaria?",
 		"O que você espera encontrar lá?",
+		"Como é o eco lá dentro?",
+		"O que ajuda a enxergar o caminho?",
 	],
 
 	// animals
@@ -364,6 +464,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que é bom em ter um?",
 		"O que ele apronta em casa?",
 		"Que nome você daria?",
+		"Que sinal mostra que quer carinho?",
+		"Como preparar a casa para um filhote?",
 	],
 	[
 		"Leão",
@@ -371,6 +473,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faria se encontrasse um?",
 		"Como ele se move?",
 		"Onde você já viu um?",
+		"Como esse felino se esconde na vegetação?",
+		"Que marca as patas deixam na terra?",
 	],
 	[
 		"Cavalo",
@@ -378,6 +482,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para que as pessoas usam esse bicho?",
 		"Onde você encontra um?",
 		"Qual é a personalidade dele?",
+		"Como cuidar dos cascos?",
+		"Que carga conseguiria levar no lombo?",
 	],
 	[
 		"Galinha",
@@ -385,6 +491,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde esse bicho vive?",
 		"Como ele anda?",
 		"O que ele faz o dia todo?",
+		"Onde faria um ninho?",
+		"Como são os filhotes ao nascer?",
 	],
 	[
 		"Abelha",
@@ -392,6 +500,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz quando uma chega perto?",
 		"Onde ela mora?",
 		"Ela ajuda ou atrapalha?",
+		"O que você faria se pousasse no seu braço?",
+		"Que lugar seria ruim para encontrar um ninho?",
 	],
 	[
 		"Tubarão",
@@ -399,6 +509,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faria se visse um de perto?",
 		"Em que filme ele apareceria?",
 		"Qual é a fama dele?",
+		"Como você reconheceria a nadadeira de longe?",
+		"Como se desloca debaixo d’água?",
 	],
 	[
 		"Borboleta",
@@ -406,6 +518,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você vê uma?",
 		"O que você sente quando ela entra em casa?",
 		"O que chama a atenção nela?",
+		"Como são as asas quando pousa?",
+		"Que lugar escolheria para sair do casulo?",
 	],
 	[
 		"Sapo",
@@ -413,6 +527,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz quando encontra um?",
 		"Onde ele costuma aparecer?",
 		"O que ele come?",
+		"Onde se esconderia no quintal?",
+		"Que insetos conseguiria capturar?",
 	],
 	[
 		"Papagaio",
@@ -420,6 +536,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que esse bicho tem de especial?",
 		"Que barulho ele faz?",
 		"Onde é o lugar dele?",
+		"Que cores você usaria para pintar as penas?",
+		"Como usaria o bico para comer?",
 	],
 	[
 		"Elefante",
@@ -427,6 +545,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que mais impressiona nele?",
 		"O que ele come?",
 		"Que problema ele teria na sua casa?",
+		"Como alcança a comida nas árvores?",
+		"Como você desenharia a cabeça desse animal?",
 	],
 	[
 		"Formiga",
@@ -434,6 +554,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você encontra na sua casa?",
 		"O que você faz quando vê?",
 		"O que atrai esse bicho?",
+		"Por onde entraria na cozinha?",
+		"Como proteger os alimentos desse visitante?",
 	],
 	[
 		"Pinguim",
@@ -441,6 +563,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Como ele se move?",
 		"Que temperatura ele prefere?",
 		"O que tem de engraçado nele?",
+		"Como se movimenta no gelo?",
+		"Como consegue pescar na água fria?",
 	],
 	[
 		"Macaco",
@@ -448,6 +572,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com quem da sua família ele parece?",
 		"O que ele faz o dia todo?",
 		"Onde ele vive?",
+		"Como se segura nos galhos?",
+		"O que faz quando chega ao chão?",
 	],
 
 	// objects and clothes
@@ -457,6 +583,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quem precisa disso?",
 		"O que acontece se você perder?",
 		"Em que hora do dia você tira?",
+		"Como manter a visão nítida durante o dia?",
+		"Que cuidados você teria antes de dormir?",
 	],
 	[
 		"Mochila",
@@ -464,6 +592,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você põe dentro?",
 		"Quando você usa?",
 		"O que sempre fica esquecido no fundo?",
+		"O que você colocaria no fundo da bagagem?",
+		"Como identificar a sua numa viagem?",
 	],
 	[
 		"Tênis",
@@ -471,6 +601,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Aonde você vai com isso?",
 		"Quando não dá para usar?",
 		"Quanto tempo dura o seu?",
+		"Como escolher o número certo para o pé?",
+		"Em que terreno seria ruim caminhar?",
 	],
 	[
 		"Boné",
@@ -478,6 +610,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você usa isso?",
 		"Em quem fica bem?",
 		"Onde é falta de educação usar?",
+		"Como evitar que voe com o vento?",
+		"Que parte do rosto fica na sombra?",
 	],
 	[
 		"Guarda-chuva",
@@ -485,6 +619,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quantas vezes você já perdeu um?",
 		"Quando você se arrepende de não ter levado?",
 		"Que situação ridícula isso causa?",
+		"Onde deixar secando depois da chuva?",
+		"O que acontece se ventar muito?",
 	],
 	[
 		"Caneta",
@@ -492,6 +628,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz com isso?",
 		"Quem sempre pede emprestado?",
 		"Que mania as pessoas têm com isso?",
+		"Como fica a escrita quando a ponta se desgasta?",
+		"Como corrigir um erro no papel?",
 	],
 	[
 		"Livro",
@@ -499,6 +637,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você gosta de ler?",
 		"O que faz você escolher um?",
 		"O que você faz depois que termina?",
+		"O que faria você virar a página?",
+		"Como escolher uma boa capa?",
 	],
 	[
 		"Carta",
@@ -506,6 +646,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para quem você escreveria?",
 		"O que você diria?",
 		"Onde você guardaria?",
+		"Como você começaria o texto?",
+		"Onde deixaria o papel para alguém encontrar?",
 	],
 	[
 		"Anel",
@@ -513,6 +655,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"De quem você ganharia um?",
 		"Em que ocasião você usa?",
 		"O que acontece se você perder?",
+		"Como descobrir a medida certa para presentear?",
+		"Que material combina com essa joia?",
 	],
 	[
 		"Pijama",
@@ -520,6 +664,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Até onde você iria vestindo isso?",
 		"O que você faz quando está com isso?",
 		"Como é o seu preferido?",
+		"Que tecido você escolheria para uma noite fria?",
+		"Como guardar essa roupa na gaveta?",
 	],
 	[
 		"Tesoura",
@@ -527,6 +673,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz com isso?",
 		"Quem não deveria mexer?",
 		"Onde você guarda?",
+		"Como proteger os dedos durante o corte?",
+		"O que acontece quando perde o fio?",
 	],
 	[
 		"Escova de dentes",
@@ -534,6 +682,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que hora do dia você usa?",
 		"Você emprestaria o seu?",
 		"O que acontece se você esquecer em casa?",
+		"Como tirar a sujeira que fica presa depois do uso?",
+		"Onde guardar depois de usar no banheiro?",
 	],
 	[
 		"Dinheiro",
@@ -541,6 +691,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você guarda?",
 		"O que acontece quando você perde?",
 		"Em que você gasta sem pensar?",
+		"Como guardar com segurança na carteira?",
+		"O que pode atrasar o pagamento no caixa?",
 	],
 	[
 		"Celular",
@@ -548,6 +700,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quanto tempo por dia você usa?",
 		"O que você mais faz nele?",
 		"O que irrita você nele?",
+		"Como proteger a tela de riscos?",
+		"O que você faria se travasse no meio de uma tarefa?",
 	],
 	[
 		"Fotografia",
@@ -555,6 +709,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você gostaria de ver ali?",
 		"Em que lugar da casa fica?",
 		"Quanto você pagaria por isso?",
+		"Que moldura você escolheria?",
+		"Qual parede da casa combina com essa imagem?",
 	],
 
 	// transport
@@ -564,6 +720,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz durante o caminho?",
 		"O que incomoda lá dentro?",
 		"Qual é o pior horário?",
+		"Como saber onde descer?",
+		"O que você faz quando viaja em pé?",
 	],
 	[
 		"Bicicleta",
@@ -571,6 +729,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Aonde você iria com isso?",
 		"Que tombo você já viu?",
 		"O que você precisa usar junto?",
+		"Como manter o equilíbrio numa descida?",
+		"Onde guardar depois de andar?",
 	],
 	[
 		"Avião",
@@ -578,6 +738,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para onde você iria?",
 		"O que dá medo?",
 		"O que dá para ver lá de cima?",
+		"Como seria a vista durante a decolagem?",
+		"O que você ouviria perto do pouso?",
 	],
 	[
 		"Barco",
@@ -585,6 +747,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quem você levaria junto?",
 		"O que pode dar errado?",
 		"Quanto tempo você ficaria lá?",
+		"Como seria dormir a bordo?",
+		"O que muda quando o mar fica agitado?",
 	],
 	[
 		"Carro",
@@ -592,6 +756,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você mais gosta nisso?",
 		"O que é mais caro para manter?",
 		"Quem dirige bem na sua família?",
+		"Como se proteger num dia de trânsito intenso?",
+		"Onde seria fácil estacionar?",
 	],
 	[
 		"Trem",
@@ -599,6 +765,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que cidade isso combina?",
 		"O que você veria pela janela?",
 		"Que época isso lembra?",
+		"O que você vê pela janela durante o trajeto?",
+		"Como saber em que parada embarcar?",
 	],
 
 	// parties, sports and fun
@@ -608,6 +776,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Que roupa você usa?",
 		"O que você come nessa festa?",
 		"Qual é a melhor parte?",
+		"Que roupa você improvisaria para a festa?",
+		"Como você dançaria ao som dessa música?",
 	],
 	[
 		"Natal",
@@ -615,6 +785,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com quem você passa?",
 		"O que não pode faltar?",
 		"Que briga de família sempre acontece?",
+		"Quem você chamaria para a ceia?",
+		"O que acontece quando chega a meia-noite?",
 	],
 	[
 		"Aniversário",
@@ -622,6 +794,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que tem de melhor na festa?",
 		"Que presente você daria?",
 		"O que pode dar errado no dia?",
+		"Como você faria o convite para a festa?",
+		"Que música tocaria na comemoração?",
 	],
 	[
 		"Futebol",
@@ -629,6 +803,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Em que lugar você jogaria?",
 		"Em que posição você ficaria?",
 		"O que causa mais discussão?",
+		"Como você colocaria a bola em jogo?",
+		"Como o time se organiza para defender?",
 	],
 	[
 		"Basquete",
@@ -636,6 +812,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que é preciso para jogar bem?",
 		"Onde você já jogou?",
 		"O que machuca mais?",
+		"Como você passaria a bola para alguém marcado?",
+		"Como impedir um arremesso?",
 	],
 	[
 		"Cinema",
@@ -643,6 +821,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que irrita você na plateia?",
 		"Quem você levaria?",
 		"O que você faz depois que acaba?",
+		"Onde você sentaria para ver melhor a sessão?",
+		"Como o público reage no final?",
 	],
 	[
 		"Circo",
@@ -650,6 +830,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você vai ver primeiro?",
 		"O que dá medo lá?",
 		"O que você come lá?",
+		"O que você teria coragem de experimentar lá?",
+		"Que parte do passeio faria uma criança rir?",
 	],
 	[
 		"Violão",
@@ -657,6 +839,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Que música você tocaria?",
 		"Em que lugar isso combina?",
 		"O que é difícil de aprender nisso?",
+		"Como você treinaria uma música difícil?",
+		"Como saber se o instrumento está afinado?",
 	],
 	[
 		"Xadrez",
@@ -664,6 +848,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com quem você jogaria?",
 		"Quanto tempo leva uma partida?",
 		"Você joga bem?",
+		"Como começa uma boa jogada?",
+		"O que faria você perder uma peça?",
 	],
 	[
 		"Boneca",
@@ -671,6 +857,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Que nome você daria?",
 		"Com que idade se deixa isso de lado?",
 		"De quem você ganhou o seu?",
+		"Que nome você daria ao brinquedo?",
+		"Como lavar sem estragar o brinquedo?",
 	],
 	[
 		"Pipa",
@@ -678,6 +866,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde você brinca com isso?",
 		"O que pode estragar a brincadeira?",
 		"Que cor você escolheria?",
+		"O que acontece quando o vento muda?",
+		"Como tirar de uma árvore sem se machucar?",
 	],
 	[
 		"Karaokê",
@@ -685,6 +875,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Que música você quer ouvir lá?",
 		"Quem você levaria junto?",
 		"Como você fica no dia seguinte?",
+		"Que música faria o público cantar junto?",
+		"Como lidar com a vergonha de cantar?",
 	],
 
 	// people, jobs and characters
@@ -694,6 +886,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Com que frequência você vai?",
 		"O que você sente antes de ir?",
 		"O que ele sempre pergunta?",
+		"Que pergunta você faria na consulta?",
+		"Como se preparar para o atendimento?",
 	],
 	[
 		"Professor",
@@ -701,6 +895,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que ele faz quando fica bravo?",
 		"De qual você ainda se lembra?",
 		"O que ele tem de aguentar?",
+		"Que decisão essa pessoa toma na escola?",
+		"Em que situação chamaria a família de um aluno?",
 	],
 	[
 		"Bombeiro",
@@ -708,6 +904,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando você chamaria?",
 		"O que essa pessoa precisa ter?",
 		"Que risco essa pessoa corre?",
+		"Que equipamento levaria para uma emergência?",
+		"Como reconheceria o uniforme de longe?",
 	],
 	[
 		"Cozinheiro",
@@ -715,6 +913,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que irrita essa pessoa?",
 		"O que faz um ser bom?",
 		"O que você perguntaria a essa pessoa?",
+		"Como essa pessoa lida com um pedido errado?",
+		"O que muda quando o restaurante lota?",
 	],
 	[
 		"Vampiro",
@@ -722,6 +922,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faria se encontrasse um?",
 		"O que ele faz à noite?",
 		"Como você descobriria quem é?",
+		"Que pista revela a transformação?",
+		"Onde se esconderia ao amanhecer?",
 	],
 	[
 		"Bruxa",
@@ -729,6 +931,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você pediria a ela?",
 		"Onde ela mora?",
 		"Em que história ela aparece?",
+		"Como você desfaria um feitiço?",
+		"Que poder teria numa história infantil?",
 	],
 	[
 		"Pirata",
@@ -736,6 +940,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que ele quer?",
 		"Como ele se veste?",
 		"Onde ele esconde as coisas?",
+		"Onde esconderia o que levou?",
+		"Que pista deixaria numa fuga?",
 	],
 	[
 		"Rei",
@@ -743,6 +949,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faria no lugar dele?",
 		"Onde ele mora?",
 		"Qual é a parte chata do trabalho?",
+		"Como chegaria ao poder?",
+		"Que decisão poderia mudar a vida do povo?",
 	],
 	[
 		"Robô",
@@ -750,6 +958,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você perguntaria a ele?",
 		"Como ele fala?",
 		"Ele seria seu amigo?",
+		"Como tentaria se comunicar com humanos?",
+		"Como apareceria num filme de ficção científica?",
 	],
 	[
 		"Princesa",
@@ -757,6 +967,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Onde ela vive?",
 		"Qual é o maior problema dela?",
 		"O que ela faz o dia todo?",
+		"Como seria o lugar onde mora no conto?",
+		"Que final você daria à história dela?",
 	],
 
 	// city places and situations
@@ -766,6 +978,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que faz você ir até lá?",
 		"Que cheiro tem lá?",
 		"Quanto tempo você costuma ficar?",
+		"Que orientação você pediria sobre um remédio?",
+		"O que você faria na fila de atendimento?",
 	],
 	[
 		"Escola",
@@ -773,6 +987,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que é melhor lá?",
 		"De que você tem saudade, ou vai ter?",
 		"O que você levava para lá?",
+		"Como seria o primeiro dia de aula?",
+		"Onde você estudaria antes de uma prova?",
 	],
 	[
 		"Mercado",
@@ -780,6 +996,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você sempre compra lá?",
 		"Qual é o melhor horário?",
 		"O que faz você demorar lá?",
+		"Como escolher os produtos mais frescos?",
+		"O que você compraria primeiro para o almoço?",
 	],
 	[
 		"Hotel",
@@ -787,6 +1005,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você olha primeiro ao chegar?",
 		"O que você leva embora?",
 		"O que faz você voltar?",
+		"O que você perguntaria na recepção?",
+		"Como escolher um quarto para passar a noite?",
 	],
 	[
 		"Biblioteca",
@@ -794,6 +1014,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Como a gente se comporta lá?",
 		"Quanto tempo você ficaria?",
 		"Quem você levaria?",
+		"O que você consultaria antes da visita?",
+		"Que cuidado teria com o acervo?",
 	],
 	[
 		"Academia",
@@ -801,6 +1023,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que faz você desistir?",
 		"Que roupa você usa?",
 		"Como você fica no dia seguinte?",
+		"Como você se aqueceria antes de começar?",
+		"Qual música daria energia para se exercitar?",
 	],
 	[
 		"Sonho",
@@ -808,6 +1032,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Qual você teve mais de uma vez?",
 		"Para quem você conta?",
 		"O que você faz quando acorda?",
+		"Que parte você lembraria ao acordar?",
+		"Como mudaria o final enquanto dorme?",
 	],
 	[
 		"Segredo",
@@ -815,6 +1041,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"Para quem você contaria?",
 		"Quanto tempo você aguenta sem falar?",
 		"Que confusão isso já causou?",
+		"Como saber se dá para confiar em quem contou?",
+		"O que acontece quando a história se espalha?",
 	],
 	[
 		"Férias",
@@ -822,6 +1050,8 @@ export const WORD_PAIRS: WordPair[] = [
 		"O que você faz nesses dias?",
 		"O que estraga tudo?",
 		"O que você deixa para fazer e não faz?",
+		"Como planejar uma viagem nesses dias de folga?",
+		"O que você faria no último dia de descanso?",
 	],
 	[
 		"Mentira",
@@ -829,5 +1059,7 @@ export const WORD_PAIRS: WordPair[] = [
 		"Quando as pessoas mais usam?",
 		"Como você percebe que é das ruins?",
 		"Qual foi a melhor que você já ouviu?",
+		"O que torna a história convincente?",
+		"Como reagiria se alguém duvidasse da sua versão?",
 	],
 ];

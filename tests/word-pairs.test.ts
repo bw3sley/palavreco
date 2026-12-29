@@ -1,9 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { GENERAL_QUESTIONS } from "@/constants/general-questions";
 import { WORD_PAIRS } from "@/constants/word-pairs";
+import { getQuestionTips } from "@/lib/question-tips";
 import { isSameText } from "@/lib/text";
 
 describe("word pairs", () => {
+	it("offers five distinct host tips for every pair in either order", () => {
+		for (const [a, b, ...questions] of WORD_PAIRS) {
+			expect(new Set(questions).size).toBe(5);
+			expect(getQuestionTips(a, b)).toEqual(questions);
+			expect(getQuestionTips(b.toUpperCase(), ` ${a} `)).toEqual(questions);
+		}
+	});
+
+	it("uses general questions for a custom pair", () => {
+		expect(getQuestionTips("Pizza", "Praia")).toEqual(
+			GENERAL_QUESTIONS.slice(0, 3),
+		);
+	});
+
 	it("has enough content to not repeat in one night", () => {
 		expect(WORD_PAIRS.length).toBeGreaterThanOrEqual(100);
 		expect(GENERAL_QUESTIONS.length).toBeGreaterThanOrEqual(10);

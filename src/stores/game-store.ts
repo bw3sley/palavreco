@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
-import { GENERAL_QUESTIONS } from "@/constants/general-questions";
 import { SKIN_IDS, type SkinId } from "@/constants/skins";
 import { WORD_PAIRS } from "@/constants/word-pairs";
 import {
@@ -102,9 +101,7 @@ export const useGameStore = create<GameState>()(
 					set({ usedPairs: used });
 					startMatch(
 						[wordA, wordB],
-						config.questions
-							? [...shuffle(questions), ...shuffle(GENERAL_QUESTIONS)]
-							: [],
+						config.questions ? shuffle(questions) : [],
 					);
 				},
 

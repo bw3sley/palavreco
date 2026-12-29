@@ -12,7 +12,7 @@ Main job of the most used screen: see your own word in secret and pass the phone
 - 3 to 12 players, always 1 chameleon. The host, if any, is one more person.
 - Host mode: types both words, coordinates, doesn't play or vote. The app draws the chameleon and which word they get. The host can hold a button to see the result.
 - Random mode: the app uses about 100 ready-made pairs, without repeating the used ones.
-- Questions: on by default with a host, off in random mode. With a host, they ask out loud. In random mode, the app shows questions written for each pair (3 per pair, valid for both words) and then general ones.
+- Questions: on by default with a host, off in random mode. The host asks out loud and can open “Dicas” for the pair’s 5 questions or 3 general ones for custom pairs. Random mode cycles through the pair’s 5 questions in the same shuffled order across rounds, tiebreakers and resumed games.
 - Notes: off by default. When on, the answer is typed on each person's turn and the list shows up before voting.
 - Voting: open (default) or secret.
 

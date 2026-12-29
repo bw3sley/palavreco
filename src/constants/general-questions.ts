@@ -1,4 +1,4 @@
-/** Asked after the 3 questions of the word pair. */
+/** Suggestions for custom pairs without dedicated questions. */
 export const GENERAL_QUESTIONS = [
 	"Que lembrança isso traz para você?",
 	"Você gosta disso? Por quê?",
