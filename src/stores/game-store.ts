@@ -14,6 +14,7 @@ import {
 	playAnotherRound,
 	startVoting,
 } from "@/lib/game";
+import { getQuestionTips } from "@/lib/question-tips";
 import { drawUnused, shuffle } from "@/lib/random";
 import { GAME_KEY, safeStorage } from "@/stores/safe-storage";
 
@@ -92,6 +93,8 @@ export const useGameStore = create<GameState>()(
 							if (state.config.questions) {
 								questions = shuffle(pairQuestions);
 							}
+						} else if (state.config.hasHost && state.config.questions) {
+							questions = getQuestionTips(...words);
 						}
 						const others = SKIN_IDS.filter((id) => id !== state.skin);
 						state.skin = shuffle(others)[0];
@@ -130,7 +133,7 @@ export const useGameStore = create<GameState>()(
 		}),
 		{
 			name: GAME_KEY,
-			version: 2,
+			version: 3,
 			migrate: (saved, version) => {
 				const state = saved as GameState;
 				if (version === 1) {
@@ -138,6 +141,13 @@ export const useGameStore = create<GameState>()(
 					if (state.match) {
 						state.match.config.randomStart = true;
 					}
+				}
+				const { match } = state;
+				if (version < 3 && match?.config.hasHost && match.config.questions) {
+					match.questions = getQuestionTips(
+						match.groupWord,
+						match.chameleonWord,
+					);
 				}
 				return state;
 			},

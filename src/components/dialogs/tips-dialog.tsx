@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { DialogTitle } from "@/components/ui/dialog";
-import { getQuestionTips } from "@/lib/question-tips";
 import { useGameStore } from "@/stores/game-store";
 import { useUiStore } from "@/stores/ui-store";
 
@@ -11,7 +10,7 @@ export function TipsDialog() {
 		return null;
 	}
 
-	const tips = getQuestionTips(match.groupWord, match.chameleonWord);
+	const tips = match.questions;
 	return (
 		<>
 			<DialogTitle>Dicas de perguntas</DialogTitle>

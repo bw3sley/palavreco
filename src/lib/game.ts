@@ -24,7 +24,7 @@ export type MatchPhase =
 export interface MatchSetup {
 	players: string[];
 	config: GameConfig;
-	/** empty when questions are off or asked by the host */
+	/** Round questions or optional suggestions for the host. */
 	questions: string[];
 }
 
@@ -81,9 +81,12 @@ export function getRoundOrder({ players, firstPlayer, round, config }: Match) {
 }
 
 export function getQuestion(
-	{ questions, round: currentRound }: Match,
+	{ config, questions, round: currentRound }: Match,
 	round = currentRound,
 ): string | undefined {
+	if (config.hasHost || !questions.length) {
+		return undefined;
+	}
 	return questions[(round - 1) % questions.length];
 }
 

@@ -45,6 +45,47 @@ describe("game store", () => {
 		},
 	);
 
+	it("keeps host suggestions across turns and restores host setup for replay", () => {
+		game().updateConfig({ hasHost: true, hostName: "Sam", questions: true });
+		game().startMatch(["Pizza", "Praia"]);
+		const tips = game().match!.questions;
+		expect(new Set(tips).size).toBe(3);
+		expect(getQuestion(game().match!)).toBeUndefined();
+		game().goToNextPlayer();
+		expect(game().match?.questions).toEqual(tips);
+		game().updateConfig({ hasHost: false, hostName: "" });
+		const ui = useUiStore.getState();
+		ui.goTo("match");
+		ui.startNewMatch();
+		expect(useUiStore.getState().page).toBe("words");
+		expect(game().config.hostName).toBe("Sam");
+		game().updateConfig({ questions: false });
+		game().startMatch(["Pizza", "Praia"]);
+		expect(game().match?.questions).toEqual([]);
+	});
+
+	it.each([1, 2])("restores host tips from version %i", async (version) => {
+		game().updateConfig({ hasHost: true, questions: true });
+		game().startMatch(["Pizza", "Praia"]);
+		const saved = JSON.parse(JSON.stringify(game()));
+		saved.match.questions = [];
+		if (version === 1) {
+			delete saved.config.randomStart;
+			delete saved.match.config.randomStart;
+		}
+		const migrated = await useGameStore.persist.getOptions().migrate!(
+			saved,
+			version,
+		);
+		expect(migrated).toMatchObject({
+			config: { randomStart: true },
+			match: {
+				config: { randomStart: true },
+				questions: [expect.any(String), expect.any(String), expect.any(String)],
+			},
+		});
+	});
+
 	it("saves the drawn pair and match together", () => {
 		const setItem = vi.fn();
 		vi.stubGlobal("localStorage", { setItem });

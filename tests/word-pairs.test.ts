@@ -14,14 +14,15 @@ describe("word pairs", () => {
 	});
 
 	it("uses general questions for a custom pair", () => {
-		expect(getQuestionTips("Pizza", "Praia")).toEqual(
-			GENERAL_QUESTIONS.slice(0, 3),
+		expect(getQuestionTips("Pizza", "Praia", () => 0)).toEqual(
+			GENERAL_QUESTIONS.slice(1, 4),
 		);
 	});
 
 	it("has enough content to not repeat in one night", () => {
 		expect(WORD_PAIRS.length).toBeGreaterThanOrEqual(100);
-		expect(GENERAL_QUESTIONS.length).toBeGreaterThanOrEqual(10);
+		expect(GENERAL_QUESTIONS).toHaveLength(15);
+		expect(new Set(GENERAL_QUESTIONS).size).toBe(15);
 	});
 
 	it("has no repeated pairs", () => {
