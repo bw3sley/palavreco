@@ -21,7 +21,10 @@ export function CandidateGrid({
 			{candidates.map((player) => (
 				<ToggleGroupItem key={player} value={String(player)}>
 					<ToggleGroupIndicator />
-					<span className="min-w-0">{players[player]}</span>
+					{/* Keep room for the check and its gap even before selection. */}
+					<span className="max-w-[calc(100%-1.75rem)] min-w-0">
+						{players[player]}
+					</span>
 				</ToggleGroupItem>
 			))}
 		</ToggleGroup>
